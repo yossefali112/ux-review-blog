@@ -16,7 +16,9 @@
     align-items: center;
     gap: 24px;}
 
-    .title1{width: 100%;
+    /* flex-basis is a HEIGHT once these stack, so stop it reserving space */
+    .title1{flex: 0 0 auto;
+    width: 100%;
     max-width: 900px;
     box-sizing: border-box;}
     .title1 .p1{width: 100%;}
@@ -32,7 +34,8 @@
 
     /* article list + sidebar stack */
     .container{flex-direction: column;}
-    .common-left{width: 100%;
+    .common-left{flex: 0 0 auto;
+    width: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;}
@@ -53,7 +56,7 @@
     /* join section stacks, right card stops sticking */
     .container6{flex-direction: column;
     align-items: center;}
-    .item-left{flex: 1 1 100%;
+    .item-left{flex: 0 0 auto;
     width: 100%;}
     .item-right{position: static;
     top: auto;
@@ -100,6 +103,8 @@
     .footer .container7{flex-direction: column;
     align-items: flex-start;
     padding: 0 16px;}
+    .footer .first{flex: 0 0 auto;
+    max-width: 100%;}
 
     .end{justify-content: flex-start;}
 }
