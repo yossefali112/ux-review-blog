@@ -1,175 +1,189 @@
-@media screen and (max-width:768px) { 
-    .navbar .centernavbar{ display: none;}
-    .navbar .rightnavbar{display: none;}
-    .contanier1{display: block;}
-    .title1 .p1{width: 500px;}
-    .title2 img{width: 400px;
-    margin-top: 40px;}
-}
-@media screen and (max-width:1024px) { 
-    .navbar .centernavbar{ display: none;}
-    .navbar .rightnavbar{display: none;}
-    .contanier1{display: block;}
-    .title1 .p1{width: 500px;}
-    .title2 img{width: 400px;
-    margin-top: 40px;}
-}
-@media screen and (max-width:576px) { 
-    .navbar .centernavbar{ display: none;}
-    .navbar .rightnavbar{display: none;}
-    .contanier1{display: block;}
-    .title1 .p1{width: 500px;}
-    .title2 img{width: 400px;
-    margin-top: 40px;}
-}
+/* ==========================================================================
+   Responsive layout for The UX Review
+   Breakpoints run widest to narrowest (1024 -> 991 -> 768 -> 575 -> 390) so
+   the narrow rules always win the cascade. The base file is fluid already
+   (clamp + max-width), so these queries only change structure: what stacks,
+   what stops being sticky, and how tight the small screens get.
+   ========================================================================== */
 
+/* ---------- Tablets / small laptops ---------- */
+@media screen and (max-width: 1024px) {
+    .navbar{margin-left: auto;
+    margin-right: auto;}
 
+    /* hero: copy above the artwork instead of two squeezed columns */
+    .contanier1{flex-direction: column;
+    align-items: center;
+    gap: 24px;}
 
+    .title1{width: 100%;
+    max-width: 900px;
+    box-sizing: border-box;}
+    .title1 .p1{width: 100%;}
 
+    /* shrink-to-fit so the Featured sticker stays pinned to the picture;
+       the padding gives the 5deg rotation somewhere to spill into */
+    .title2{width: auto;
+    max-width: 100%;
+    padding: 0 clamp(10px, 3vw, 24px);}
+    .title2 img{width: 420px;
+    max-width: 100%;
+    margin-top: 10px;}
 
+    /* article list + sidebar stack */
+    .container{flex-direction: column;}
+    .common-left{width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;}
+    .card1{width: 100%;}
+    .common-right{position: static;
+    top: auto;
+    flex: 1 1 100%;
+    width: 100%;
+    display: block;}
+    .common-right .container10{position: static;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;}
 
+    /* authors: 2 per row */
+    .container4{grid-template-columns: repeat(2, minmax(0, 1fr));}
 
+    /* join section stacks, right card stops sticking */
+    .container6{flex-direction: column;
+    align-items: center;}
+    .item-left{flex: 1 1 100%;
+    width: 100%;}
+    .item-right{position: static;
+    top: auto;
+    flex: 1 1 100%;
+    max-width: 600px;}
 
-
-
-
-
-@media screen and (max-width:576px) {
-.card1{display: block;
-width: 200px;}
-.tag1{display: block;}
-.cont{display: block;
-}
-.container{display: block;}
-}
-@media screen and (max-width:768px) {
-    .card1{display: block;
-width: 400px;}
-.tag1{display: block;}
-.common-left{display: block;}
- .cont{display: block;
-}
-.container{display: block;}
-}
-@media screen and (max-width:1024px) {
-    .card1{display: block;
-width: 400px;}
-.tag1{display: block;}
-.common-left{display: block;}
-.cont{display: block;
-}
-.container{display: block;}
-}
-
-
-
-@media screen and (max-width:576px) {
-
-
-.container4{display: block;}
-
-
-
-
+    .footer .container7{justify-content: space-between;}
 }
 
-@media screen and (max-width:768px){
+/* ---------- Tablets portrait ---------- */
+@media screen and (max-width: 991px) {
+    .navbar{justify-content: space-between;}
 
+    .top-center-page h2{text-shadow: black 4px 4px;}
 
-.container4{display:flex;
-flex-wrap: wrap;}
-
-
+    .card1 .img-1{margin: 12px auto;}
+    .card1 .letter1{flex: 1 1 100%;}
 }
 
+/* ---------- Large phones ---------- */
+@media screen and (max-width: 768px) {
+    .navbar .centernavbar{display: none;}
+    .navbar{justify-content: space-between;}
 
+    .tag1{flex-direction: column;
+    align-items: flex-start;
+    padding: 0 16px;}
 
+    .card1{flex-direction: column;
+    flex-wrap: nowrap;}
+    .card1 .img-1{margin: 8px auto 16px;}
+    .card1 .img-1 img{width: 250px;
+    max-width: 100%;}
+    .cont{justify-content: flex-start;}
 
+    .common-right .container10{grid-template-columns: minmax(0, 1fr);}
 
+    .container4{grid-template-columns: minmax(0, 1fr);}
 
+    .container6{padding: 0 16px;}
+    .item-left h2{text-align: center;}
+    .item-left #p2{text-align: start;}
 
+    .footer .container7{flex-direction: column;
+    align-items: flex-start;
+    padding: 0 16px;}
 
-@media screen and (max-width:1024px){
-
-
-.container4{display:flex;
-flex-wrap: wrap;}
-
-.container3{ width: 200px;}
-
+    .end{justify-content: flex-start;}
 }
 
+/* ---------- Phones ---------- */
+@media screen and (max-width: 575px) {
+    .navbar{padding: 0 10px;
+    gap: 4px 10px;
+    border-radius: 12px;}
+    .leftnavbar h1{margin: 8px 0;}
 
+    .TRENDING-NOW .note{margin-left: 14px;
+    padding: 11px 16px;}
 
-@media screen and (max-width:576px) {
+    #B2, #B3{margin: 20px 0;}
+    #B4{font-size: 26px;
+    margin: 10px 0 22px;}
 
+    .title1{padding: 0 14px;
+    box-sizing: border-box;}
 
-.container6{display: block;}
+    .button{display: flex;
+    flex-wrap: wrap;
+    gap: 10px;}
 
+    .title2 img{width: 100%;
+    border-width: 8px 8px 6px 3px;}
 
+    .featured{top: -10px;
+    right: -4px;
+    padding: 10px 16px;
+    font-size: 16px;}
 
+    .tag1 h2{padding: 0 16px;}
 
+    .container{padding: 0 12px;}
+
+    .card1{padding: 14px;}
+    .card1 .letter1 h2{font-size: 21px;}
+    .cont{gap: 8px 14px;}
+    .cont .icon{display: flex;
+    align-items: center;
+    gap: 8px;}
+    .cont .icon p{margin: 0;}
+
+    .button1{width: calc(100% - 24px);}
+
+    .MEET-THE-AUTHORS h2{font-size: 24px;}
+
+    .item-left #p2{font-size: 17px;}
+
+    .item-right{max-width: 100%;}
+
+    .first{flex-direction: column;
+    align-items: flex-start;}
+
+    .last form input{max-width: 100%;}
+
+    .end{padding: 20px 16px;}
 }
 
+/* ---------- Small phones ---------- */
+@media screen and (max-width: 390px) {
+    .leftnavbar h1{font-size: 18px;}
 
-@media screen and (max-width:768px){
+    #B2, #B3{font-size: 28px;
+    text-shadow: black 3px 3px;}
 
+    .p1{border-bottom-width: 6px;
+    border-right-width: 6px;}
 
-.container6{width: 500px;}
+    .button button{font-size: 15px;
+    padding: 10px 12px;}
 
-.container6{display: block;}
+    .card1 .img-1 p{padding: 5px 9px;
+    font-size: 12px;}
 
-.item-left {width: 200px;}
+    .cont{justify-content: flex-start;}
 
+    .container3{padding: 20px 14px;}
 
+    .child{gap: 10px;}
+    .child img{width: 36px;
+    height: 36px;}
 
+    .end p{font-size: 13px;}
 }
-
-
-
-@media screen and (max-width:1024px){
-    
-    
-    .container6{display: block;}
-
-.container{width: 500px;}
-
-
-}
-
-
-@media screen and (max-width:576px){
-
-
-.container7{display: block;}
-
-
-
-
-}
-
-
-
-@media screen and (max-width:768px){
-
-
-.container7{display: block;}
-
-
-
-}
-
-
-@media screen and (max-width:1024px){
-
-
-
-
-.container7{display: block;}
-
-
-
-
-}
-
-
